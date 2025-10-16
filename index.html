@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Restaurante - Comida Típica Ecuatoriana</title>
+<meta name="description" content="Restaurante de comida típica del Ecuador — sabores de la mitad del mundo." />
+<!-- Paleta: piedra, paja; acentos con colores bandera Ecuador -->
+<style>
+  :root{
+    --piedra-1: #7f827f;     /* piedra oscuro */
+    --piedra-2: #a9aca9;     /* piedra claro */
+    --paja: #e6c783;         /* paja (primario) */
+    --paja-2: #d7b665;
+    --amarillo: #FFD100;     /* bandera - amarillo suave */
+    --azul: #0033A0;         /* bandera */
+    --rojo: #CE1126;         /* bandera */
+    --bg: #f7f6f4;           /* fondo general */
+    --white: #ffffff;
+    --muted: #55595b;
+    --glass: rgba(255,255,255,0.75);
+    --shadow: 0 8px 24px rgba(0,0,0,0.12);
+    --radius: 14px;
+    --max-width: 1100px;
+  }
+
+  /* Reset simple */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, var(--bg), #fff);
+    color: #222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* Container */
+  .container{max-width:var(--max-width);margin:0 auto;padding:24px;}
+
+  /* Header / Navbar */
+  header.site-header{
+    position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.80));
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    z-index:1000;
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;
+    max-width:var(--max-width);margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .brand .logo {
+    width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--piedra-2),var(--piedra-1));
+    display:grid;place-items:center;color:var(--white);font-weight:700;box-shadow:var(--shadow);
+  }
+  .brand h1{font-size:1.05rem;margin:0;letter-spacing:0.3px}
+  nav.main-nav{display:flex;gap:12px;align-items:center}
+  nav.main-nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+  nav.main-nav a:hover{color:#111;background:rgba(0,0,0,0.03)}
+  .cta{
+    background:linear-gradient(90deg,var(--paja),var(--paja-2));
+    color: #2b230f;padding:10px 14px;border-radius:12px;font-weight:700;box-shadow: 0 6px 18px rgba(209,165,86,0.18);
+    text-decoration:none;
+  }
+  .hamburger{display:none;background:none;border:0;padding:8px;border-radius:8px}
+
+  /* Hero */
+  .hero{
+    display:grid;grid-template-columns:1fr;gap:18px;padding:44px 18px 24px;
+    align-items:center;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.4)), url(''); /* coloca imagen de fondo si quieres */
+    background-size:cover;background-position:center;
+    border-radius:20px;
+    margin:20px auto;
+    max-width:var(--max-width);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+  .hero-inner{display:flex;flex-direction:column;gap:18px;padding:28px}
+  .eyebrow{background:linear-gradient(90deg,var(--amarillo),var(--paja));display:inline-block;padding:6px 10px;border-radius:999px;font-weight:800;color:#2b230f}
+  .hero h2{margin:0;font-size:clamp(1.5rem, 3.5vw, 2.4rem)}
+  .hero p{margin:0;color:var(--muted);max-width:70ch}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700}
+  .btn-outline{border:2px solid var(--piedra-2);background:transparent;color:var(--piedra-2)}
+  .btn-primary{background:linear-gradient(90deg,var(--paja),var(--amarillo));color:#2b230f}
+
+  /* Layout sections */
+  section{padding:36px 18px}
+  .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .section-title h3{margin:0;font-size:1.25rem}
+  .card{background:var(--white);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+
+  /* Two column hero layout on wide screens */
+  @media(min-width:900px){
+    .hero{grid-template-columns: 1fr 420px}
+    .hero-inner{padding:40px}
+    .hero .hero-image{height:340px;background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.18));border-radius:12px;overflow:hidden;display:block}
+    .hamburger{display:none}
+  }
+
+  /* Menu (comida) */
+  .menu-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .menu-category{display:grid;gap:8px}
+  .menu-item{display:flex;align-items:flex-start;justify-content:space-between;padding:8px 6px;border-radius:10px}
+  .menu-item h4{margin:0;font-size:1rem}
+  .menu-item p{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
+  .price{font-weight:800;color:var(--piedra-1)}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+
+  /* Reservation */
+  .reserve{display:grid;gap:12px}
+  .reserve .phone{
+    display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.02));
+  }
+  .phone a{font-weight:800;color:var(--azul);text-decoration:none}
+  .reserve-form{display:grid;gap:8px}
+  input,select,textarea{
+    padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);font-size:0.95rem
+  }
+  .small{font-size:.9rem;color:var(--muted)}
+
+  /* Footer */
+  footer.site-footer{padding:28px 18px;background:linear-gradient(180deg,var(--piedra-2),rgba(0,0,0,0.02));color:#fff;border-top-left-radius:20px;border-top-right-radius:20px;margin-top:30px}
+  .footer-inner{max-width:var(--max-width);margin:0 auto;display:flex;flex-direction:column;gap:18px;padding:8px}
+  .socials{display:flex;gap:12px;align-items:center}
+  .socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.12);text-decoration:none;color:#fff}
+  .legal{font-size:0.9rem;color:rgba(255,255,255,0.9)}
+
+  /* Modal lightbox */
+  .lightbox{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:2000;padding:20px;
+  }
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:90%;max-height:85%;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,0.6)}
+
+  /* Responsive nav */
+  @media(max-width:899px){
+    nav.main-nav{position:fixed;inset:auto 0 0 0;background:var(--white);flex-direction:column;padding:12px;gap:0;
+      border-top:1px solid rgba(0,0,0,0.04);transform:translateY(100%);transition:transform .28s ease-in-out}
+    nav.main-nav.show{transform:translateY(0)}
+    nav.main-nav a{padding:14px 18px;border-bottom:1px solid rgba(0,0,0,0.04);width:100%}
+    .hamburger{display:block}
+  }
+
+  /* Utilities */
+  .muted{color:var(--muted)}
+  .grid-2{display:grid;grid-template-columns:1fr 380px;gap:18px}
+  @media(max-width:1100px){.grid-2{grid-template-columns:1fr}}
+  .rounded{border-radius:12px}
+</style>
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="nav">
+    <a class="brand" href="#home">
+      <div class="logo" aria-hidden="true">ME</div>
+      <div>
+        <h1>La Mitad del Sabor</h1>
+        <div class="small muted">Comida típica ecuatoriana</div>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#menu">Menú</a>
+      <a href="#galeria">Galería</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#contacto">Contacto</a>
+      <a class="cta" href="tel:+593900000000">Reservar: +593 9 0000 0000</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <!-- simple hamburger -->
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="6" width="18" height="2" rx="1" fill="currentColor"/>
+        <rect x="3" y="11" width="18" height="2" rx="1" fill="currentColor"/>
+        <rect x="3" y="16" width="18" height="2" rx="1" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="home" class="container" role="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title" style="background-image: linear-gradient(180deg, rgba(250,248,240,0.96), rgba(255,255,255,0.95));">
+    <div class="hero-inner">
+      <span class="eyebrow">Sabores de la Mitad</span>
+      <h2 id="hero-title">Restaurante de comida típica ecuatoriana — tradición y cariño en cada plato</h2>
+      <p>Platos caseros, ingredientes frescos de la región y recetas que se pasan de generación en generación. Prueba nuestro ceviche, hornado y llapingachos con la auténtica sazón del Ecuador.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#menu">Ver Menú</a>
+        <a class="btn btn-outline" href="#reservas">Hacer Reserva</a>
+      </div>
+      <div class="small muted">Abierto todos los días · Atención familiar · Servicio para llevar</div>
+    </div>
+
+    <div class="card" style="margin:18px;border-radius:12px;">
+      <!-- imagen principal sugerida: reemplaza src por tu imagen -->
+      <div class="hero-image" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1546069901-eacef0df6022?auto=format&fit=crop&w=1000&q=60');background-size:cover;background-position:center;height:320px;border-radius:10px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;align-items:center;justify-content:space-between">
+        <div>
+          <strong>Teléfono</strong>
+          <div class="small">Llámanos para reservar</div>
+          <div style="margin-top:6px"><a href="tel:+593900000000" class="cta">+593 9 0000 0000</a></div>
+        </div>
+        <div style="text-align:right">
+          <div class="small muted">Horario</div>
+          <strong>10:00 — 22:00</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="section-title">
+      <h3 id="menu-title">Nuestro Menú</h3>
+      <div class="small muted">Sabores tradicionales y opciones del día</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="menu-grid">
+          <!-- Entrada -->
+          <div class="menu-category">
+            <h4 style="margin:0 0 6px">Entradas</h4>
+            <div class="menu-item">
+              <div>
+                <h4>Llapingachos <span class="small muted">(con mote y cuy opc.)</span></h4>
+                <p class="small muted">Tortillas de papa rellenas y doradas al comal</p>
+              </div>
+              <div class="price">$6.50</div>
+            </div>
+
+            <div class="menu-item">
+              <div>
+                <h4>Empanadas de viento</h4>
+                <p class="small muted">Crujientes, con queso</p>
+              </div>
+              <div class="price">$2.00</div>
+            </div>
+          </div>
+
+          <!-- Principal -->
+          <div class="menu-category">
+            <h4 style="margin:8px 0 6px">Platos Fuertes</h4>
+            <div class="menu-item">
+              <div>
+                <h4>Hornado</h4>
+                <p class="small muted">Cerdo asado tradicional, acompañado de llapingachos y mote</p>
+              </div>
+              <div class="price">$10.50</div>
+            </div>
+
+            <div class="menu-item">
+              <div>
+                <h4>Ceviche de camarón</h4>
+                <p class="small muted">Fresco, servido con chifles</p>
+              </div>
+              <div class="price">$9.00</div>
+            </div>
+
+            <div class="menu-item">
+              <div>
+                <h4>Seco de chivo</h4>
+                <p class="small muted">Estofado con cerveza, arroz y menestra</p>
+              </div>
+              <div class="price">$11.00</div>
+            </div>
+          </div>
+
+          <!-- Postres -->
+          <div class="menu-category">
+            <h4 style="margin:8px 0 6px">Postres</h4>
+            <div class="menu-item">
+              <div>
+                <h4>Helado de paila</h4>
+                <p class="small muted">Frutas locales</p>
+              </div>
+              <div class="price">$3.50</div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h4>Melcocha</h4>
+                <p class="small muted">Dulce tradicional</p>
+              </div>
+              <div class="price">$2.50</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lado derecho: recomendaciones y horario -->
+      <aside class="card">
+        <h4 style="margin-top:0">Recomendado del día</h4>
+        <p class="small muted">Hornado con llapingachos y ensalada de aguacate — plato fuerte tradicional.</p>
+        <div style="margin-top:12px">
+          <strong>Especial vegetariano</strong>
+          <p class="small muted">Vegan llapingachos con salsa de cacahuate</p>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+        <div>
+          <strong>Pedido a domicilio</strong>
+          <p class="small muted">Llámanos o encuéntranos en redes sociales para delivery.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" aria-labelledby="galeria-title">
+    <div class="section-title">
+      <h3 id="galeria-title">Galería</h3>
+      <div class="small muted">Algunas fotos de nuestros platos y del local</div>
+    </div>
+
+    <div class="card">
+      <div class="gallery" id="gallery">
+        <!-- Reemplaza los src por tus imágenes -->
+        <img src="https://images.unsplash.com/photo-1604908177522-1d2b2f4dd0f8?auto=format&fit=crop&w=800&q=60" alt="Plato 1">
+        <img src="https://images.unsplash.com/photo-1604908554025-9bdeb5f0c8c1?auto=format&fit=crop&w=800&q=60" alt="Plato 2">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=60" alt="Local">
+        <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&q=60" alt="Plato 3">
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section id="reservas" aria-labelledby="reservas-title">
+    <div class="section-title">
+      <h3 id="reservas-title">Reservas</h3>
+      <div class="small muted">Haz tu reserva por teléfono o llenando el formulario</div>
+    </div>
+
+    <div class="card reserve">
+      <div class="phone">
+        <!-- icono telefono -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6.6 10.5c1.8 3 4.6 5.8 7.6 7.6l2.1-2.1c.4-.4 1-.5 1.5-.3 1.7.6 3.6 1 5.6 1 .8 0 1.4.6 1.4 1.4V21c0 .8-.6 1.4-1.4 1.4C10.1 22.4 1.6 13.9 1.6 3.4 1.6 2.6 2.2 2 3 2H4.6c.8 0 1.4.6 1.4 1.4 0 2 .4 3.9 1 5.6.2.5.1 1.1-.3 1.5L6.6 10.5z" fill="currentColor"/>
+        </svg>
+
+        <div>
+          <div class="small">Llámanos o reserva por WhatsApp</div>
+          <a href="tel:+593900000000" aria-label="Llamar al restaurante">+593 9 0000 0000</a>
+        </div>
+      </div>
+
+      <form id="reserveForm" class="reserve-form" aria-label="Formulario de reservas">
+        <div style="display:flex;gap:8px">
+          <input type="text" id="name" placeholder="Nombre" required>
+          <input type="tel" id="phone" placeholder="Teléfono" required>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input type="date" id="date" required>
+          <input type="time" id="time" required>
+        </div>
+        <div style="display:flex;gap:8px">
+          <select id="people" required>
+            <option value="">Personas</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+          </select>
+          <input type="text" id="notes" placeholder="Notas (ej: alergias)">
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="submit" class="btn btn-primary">Reservar ahora</button>
+          <a class="btn btn-outline" href="tel:+593900000000">Llamar</a>
+        </div>
+        <div id="reserveMsg" class="small muted" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACTO / MAPA -->
+  <section id="contacto" aria-labelledby="contacto-title">
+    <div class="section-title">
+      <h3 id="contacto-title">Contacto</h3>
+      <div class="small muted">Encuéntranos, escríbenos o síguenos en redes</div>
+    </div>
+
+    <div class="card" style="display:grid;grid-template-columns:1fr 320px;gap:16px">
+      <div>
+        <h4>Dirección</h4>
+        <p class="small muted">Av. Principal 123, Ciudad Mitad del Mundo, Ecuador</p>
+
+        <h4 style="margin-top:12px">Redes sociales</h4>
+        <div class="socials" aria-hidden="false">
+          <a href="#" title="Facebook" aria-label="Facebook">
+            <!-- FB icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.5 9.9v-7H8.2v-2.9h2.3V9.2c0-2.3 1.4-3.6 3.4-3.6.98 0 2 .18 2 .18v2.2h-1.1c-1.1 0-1.4.66-1.4 1.3v1.6h2.4l-.38 2.9h-2.02V22C18.3 21.1 22 17 22 12z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" title="Instagram" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.5A4.5 4.5 0 1 0 16.5 13 4.5 4.5 0 0 0 12 8.5zM18 6.8a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" title="WhatsApp" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12.04 2C6.2 2 1.3 6.9 1.3 12.8c0 2.25.6 4.34 1.74 6.17L2 22l3.3-.96A10.35 10.35 0 0012.04 23c5.84 0 10.74-4.9 10.74-10.9S17.88 2 12.04 2zm5.2 15.3c-.25.7-1.45 1.34-1.99 1.45-.53.12-1.18.2-2.04.01-2.2-.46-5.1-3-6.06-5.34-.5-1.1.237-1.3.69-1.47.34-.12.75-.13 1.12.03.22.1.8.3 1.08.42.28.12.52.08.73-.03.47-.28 1.7-1.03 1.98-1.15.28-.12.5-.03.82.22.32.25 1.28 1.02 1.64 1.21.36.18.6.27.8.42.2.15.26.28.18.5z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Mapa</h4>
+        <div class="rounded" style="height:200px;background:linear-gradient(180deg,var(--piedra-2),var(--piedra-1));display:flex;align-items:center;justify-content:center;color:#fff">
+          <div style="text-align:center;">
+            <strong>Ubicación</strong>
+            <div class="small">Insertar mapa aquí (Google Maps / OpenStreetMap)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>La Mitad del Sabor</strong>
+        <div class="small">© <span id="year"></span> Todos los derechos reservados</div>
+      </div>
+      <div class="socials" aria-hidden="false">
+        <a href="#" title="Facebook" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.5 9.9v-7H8.2v-2.9h2.3V9.2c0-2.3 1.4-3.6 3.4-3.6.98 0 2 .18 2 .18v2.2h-1.1c-1.1 0-1.4.66-1.4 1.3v1.6h2.4l-.38 2.9h-2.02V22C18.3 21.1 22 17 22 12z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" title="Instagram" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.5A4.5 4.5 0 1 0 16.5 13 4.5 4.5 0 0 0 12 8.5zM18 6.8a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" title="WhatsApp" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12.04 2C6.2 2 1.3 6.9 1.3 12.8c0 2.25.6 4.34 1.74 6.17L2 22l3.3-.96A10.35 10.35 0 0012.04 23c5.84 0 10.74-4.9 10.74-10.9S17.88 2 12.04 2zm5.2 15.3c-.25.7-1.45 1.34-1.99 1.45-.53.12-1.18.2-2.04.01-2.2-.46-5.1-3-6.06-5.34-.5-1.1.237-1.3.69-1.47.34-.12.75-.13 1.12.03.22.1.8.3 1.08.42.28.12.52.08.73-.03.47-.28 1.7-1.03 1.98-1.15.28-.12.5-.03.82.22.32.25 1.28 1.02 1.64 1.21.36.18.6.27.8.42.2.15.26.28.18.5z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="legal">
+      <div class="small">Diseño inspirado en colores de la piedra y la paja de la mitad del mundo. Toques de la bandera del Ecuador para acento visual.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="Vista ampliada de la imagen">
+  <img id="lightboxImg" alt="">
+</div>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const nav = document.querySelector('nav.main-nav');
+  hamburger.addEventListener('click', ()=> {
+    nav.classList.toggle('show');
+    hamburger.setAttribute('aria-expanded', nav.classList.contains('show'));
+  });
+
+  // Gallery lightbox
+  const gallery = document.getElementById('gallery');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+
+  gallery.querySelectorAll('img').forEach(img=>{
+    img.addEventListener('click', ()=> {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || 'Imagen';
+      lightbox.classList.add('show');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  lightbox.addEventListener('click', (e)=>{
+    if (e.target === lightbox || e.target === lightboxImg) {
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden','true');
+    }
+  });
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'Escape') {
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden','true');
+    }
+  });
+
+  // Simple reservation form handling (no backend) - validate and show message
+  const form = document.getElementById('reserveForm');
+  const msg = document.getElementById('reserveMsg');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const people = document.getElementById('people').value;
+
+    if (!name || !phone || !date || !time || !people) {
+      msg.textContent = 'Por favor llena todos los campos obligatorios.';
+      return;
+    }
+
+    // Simple local confirmation (in real site, aquí enviarías a un servidor)
+    msg.textContent = `Gracias ${name}. Tu reserva para ${people} personas el ${date} a las ${time} fue recibida. Te llamaremos al ${phone} para confirmar.`;
+    form.reset();
+  });
+
+  // Accessibility: close nav if link clicked (mobile)
+  document.querySelectorAll('nav.main-nav a').forEach(a=>{
+    a.addEventListener('click', ()=> {
+      if (nav.classList.contains('show')) {
+        nav.classList.remove('show');
+      }
+    });
+  });
+
+  // Optional: lazily load gallery images (progressive enhancement)
+  // If you replace gallery images with data-src attributes, you can implement lazy loading here.
+
+</script>
+
+</body>
+</html>
